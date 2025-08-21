@@ -78,9 +78,10 @@ function parseArgs(argv) {
                 throw new Error(`Unknown argument: ${arg}`);
         }
     }
-    // If no specific analysis flags are provided, show all
+    // If no specific analysis flags are provided, show all types with a default stale threshold
     if (!config.merged && !config.gone && config.staleDays === undefined) {
-        // Default to showing a basic analysis
+        config.merged = true;
+        config.gone = true;
         config.staleDays = 30; // Default stale threshold
     }
     return config;

@@ -51,7 +51,7 @@ export function discoverRepo() {
 export function listBranches() {
     try {
         // Get all local branches with their info
-        const branchOutput = execSync('git for-each-ref --format="%(refname:short)|%(upstream:short)|%(ahead-behind)|%(committerdate:iso8601)|%(authorname)|%(subject)" refs/heads/', { encoding: 'utf8', stdio: 'pipe' }).trim();
+        const branchOutput = execSync('git for-each-ref --format="%(refname:short)|%(upstream:short)|%(committerdate:iso8601)|%(authorname)|%(subject)" refs/heads/', { encoding: 'utf8', stdio: 'pipe' }).trim();
         if (!branchOutput) {
             return [];
         }
@@ -61,16 +61,26 @@ export function listBranches() {
             if (!line.trim())
                 continue;
             const parts = line.split('|');
-            if (parts.length < 6)
+            if (parts.length < 5)
                 continue;
-            const [name, upstream, aheadBehind, dateStr, author, subject] = parts;
-            // Parse ahead-behind info
+            const [name, upstream, dateStr, author, subject] = parts;
+            // Calculate ahead-behind for branches with upstream
             let ahead = 0;
             let behind = 0;
-            if (aheadBehind && aheadBehind.trim()) {
-                const [aheadStr, behindStr] = aheadBehind.split(' ');
-                ahead = parseInt(aheadStr) || 0;
-                behind = parseInt(behindStr) || 0;
+            if (upstream && upstream.trim()) {
+                try {
+                    const aheadBehindOutput = execSync(`git rev-list --left-right --count ${name}...${upstream}`, { encoding: 'utf8', stdio: 'pipe' }).trim();
+                    if (aheadBehindOutput) {
+                        const [aheadStr, behindStr] = aheadBehindOutput.split('\t');
+                        ahead = parseInt(aheadStr) || 0;
+                        behind = parseInt(behindStr) || 0;
+                    }
+                }
+                catch {
+                    // If upstream doesn't exist, it's considered "gone"
+                    ahead = 0;
+                    behind = 0;
+                }
             }
             branches.push({
                 name,

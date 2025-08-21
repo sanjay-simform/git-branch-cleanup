@@ -52,20 +52,20 @@ gbc [OPTIONS]
 
 ### Options
 
-| Option | Description |
-|--------|-------------|
-| `--base <branch>` | Base branch for comparisons (default: main) |
-| `--merged` | List branches merged into base branch |
-| `--gone` | List branches whose upstream is gone |
-| `--stale-days <N>` | List branches with last commit older than N days |
-| `--pattern "<glob>"` | Include only branches matching pattern |
+| Option                   | Description                                        |
+| ------------------------ | -------------------------------------------------- |
+| `--base <branch>`        | Base branch for comparisons (default: main)        |
+| `--merged`               | List branches merged into base branch              |
+| `--gone`                 | List branches whose upstream is gone               |
+| `--stale-days <N>`       | List branches with last commit older than N days   |
+| `--pattern "<glob>"`     | Include only branches matching pattern             |
 | `--exclude "<patterns>"` | Exclude branches matching comma-separated patterns |
-| `--delete` | Delete selected branches (requires confirmation) |
-| `--remote` | Also delete remote tracking refs (with --delete) |
-| `--dry-run` | Show what would be deleted without deleting |
-| `--json` | Output results in JSON format |
-| `--force` | Use force delete (-D) for local branches |
-| `--help`, `-h` | Show help |
+| `--delete`               | Delete selected branches (requires confirmation)   |
+| `--remote`               | Also delete remote tracking refs (with --delete)   |
+| `--dry-run`              | Show what would be deleted without deleting        |
+| `--json`                 | Output results in JSON format                      |
+| `--force`                | Use force delete (-D) for local branches           |
+| `--help`, `-h`           | Show help                                          |
 
 ### Examples
 

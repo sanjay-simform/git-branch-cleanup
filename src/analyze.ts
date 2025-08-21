@@ -1,30 +1,33 @@
-import { BranchInfo, Config, AnalysisResult } from './types.js';
-import { isMergedIntoBranch, isUpstreamGone } from './git.js';
+import { BranchInfo, Config, AnalysisResult } from "./types.js";
+import { isMergedIntoBranch, isUpstreamGone } from "./git.js";
 
-export function analyzeBranches(branches: BranchInfo[], config: Config): AnalysisResult {
+export function analyzeBranches(
+  branches: BranchInfo[],
+  config: Config
+): AnalysisResult {
   const merged: BranchInfo[] = [];
   const gone: BranchInfo[] = [];
   const stale: BranchInfo[] = [];
-  
+
   // Filter branches based on patterns
-  let candidateBranches = branches.filter(branch => {
+  let candidateBranches = branches.filter((branch) => {
     // Skip current branch and protected branches for deletion analysis
     if (branch.name === config.base) return false;
-    
+
     // Apply include pattern
     if (config.pattern) {
-      const regex = new RegExp(config.pattern.replace(/\*/g, '.*'));
+      const regex = new RegExp(config.pattern.replace(/\*/g, ".*"));
       if (!regex.test(branch.name)) return false;
     }
-    
+
     // Apply exclude patterns
     if (config.exclude) {
       for (const excludePattern of config.exclude) {
-        const regex = new RegExp(excludePattern.replace(/\*/g, '.*'));
+        const regex = new RegExp(excludePattern.replace(/\*/g, ".*"));
         if (regex.test(branch.name)) return false;
       }
     }
-    
+
     return true;
   });
 
@@ -33,18 +36,18 @@ export function analyzeBranches(branches: BranchInfo[], config: Config): Analysi
     if (config.merged && isMergedIntoBranch(branch.name, config.base)) {
       merged.push(branch);
     }
-    
+
     // Check if upstream is gone
     if (config.gone && branch.upstream && isUpstreamGone(branch.name)) {
       gone.push(branch);
     }
-    
+
     // Check if stale
     if (config.staleDays !== undefined) {
       const daysSinceLastCommit = Math.floor(
         (Date.now() - branch.lastCommitDate.getTime()) / (1000 * 60 * 60 * 24)
       );
-      
+
       if (daysSinceLastCommit > config.staleDays) {
         stale.push(branch);
       }
@@ -53,8 +56,8 @@ export function analyzeBranches(branches: BranchInfo[], config: Config): Analysi
 
   return {
     merged,
-    gone, 
+    gone,
     stale,
-    all: candidateBranches
+    all: candidateBranches,
   };
 }
