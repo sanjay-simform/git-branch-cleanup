@@ -1,0 +1,36 @@
+{
+  "name": "gbc",
+  "version": "1.0.0",
+  "description": "Git Branch Cleanup Wizard - A CLI tool to analyze and clean up git branches",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "gbc": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "test": "node --test dist/tests/*.test.js",
+    "clean": "rm -rf dist"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "keywords": [
+    "git",
+    "branch",
+    "cleanup", 
+    "cli",
+    "typescript"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
