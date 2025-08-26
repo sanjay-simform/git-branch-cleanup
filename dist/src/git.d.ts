@@ -1,4 +1,4 @@
-import { BranchInfo, GitRepoInfo } from './types.js';
+import { BranchInfo, GitRepoInfo } from "./types.js";
 export declare function isProtectedBranch(branchName: string): boolean;
 export declare function discoverRepo(): GitRepoInfo;
 export declare function listBranches(): BranchInfo[];

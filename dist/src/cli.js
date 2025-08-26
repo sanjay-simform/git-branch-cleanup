@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-import { discoverRepo, listBranches } from './git.js';
-import { analyzeBranches } from './analyze.js';
-import { renderResults } from './render.js';
-import { confirmAndDelete } from './delete.js';
+import { discoverRepo, listBranches } from "./git.js";
+import { analyzeBranches } from "./analyze.js";
+import { renderResults } from "./render.js";
+import { confirmAndDelete } from "./delete.js";
 function parseArgs(argv) {
     const args = argv.slice(2); // Remove 'node' and script name
     const config = {
-        base: 'main',
+        base: "main",
         merged: false,
         gone: false,
         staleDays: undefined,
@@ -16,62 +16,62 @@ function parseArgs(argv) {
         remote: false,
         dryRun: true,
         json: false,
-        force: false
+        force: false,
     };
     for (let i = 0; i < args.length; i++) {
         const arg = args[i];
         switch (arg) {
-            case '--help':
-            case '-h':
+            case "--help":
+            case "-h":
                 return null; // Show help
-            case '--base':
+            case "--base":
                 if (i + 1 >= args.length) {
-                    throw new Error('--base requires a branch name');
+                    throw new Error("--base requires a branch name");
                 }
                 config.base = args[++i];
                 break;
-            case '--merged':
+            case "--merged":
                 config.merged = true;
                 break;
-            case '--gone':
+            case "--gone":
                 config.gone = true;
                 break;
-            case '--stale-days':
+            case "--stale-days":
                 if (i + 1 >= args.length) {
-                    throw new Error('--stale-days requires a number');
+                    throw new Error("--stale-days requires a number");
                 }
                 const days = parseInt(args[++i]);
                 if (isNaN(days) || days < 0) {
-                    throw new Error('--stale-days must be a positive number');
+                    throw new Error("--stale-days must be a positive number");
                 }
                 config.staleDays = days;
                 break;
-            case '--pattern':
+            case "--pattern":
                 if (i + 1 >= args.length) {
-                    throw new Error('--pattern requires a glob pattern');
+                    throw new Error("--pattern requires a glob pattern");
                 }
                 config.pattern = args[++i];
                 break;
-            case '--exclude':
+            case "--exclude":
                 if (i + 1 >= args.length) {
-                    throw new Error('--exclude requires comma-separated patterns');
+                    throw new Error("--exclude requires comma-separated patterns");
                 }
-                config.exclude = args[++i].split(',').map(p => p.trim());
+                config.exclude = args[++i].split(",").map((p) => p.trim());
                 break;
-            case '--delete':
+            case "--delete":
                 config.delete = true;
                 config.dryRun = false;
                 break;
-            case '--remote':
+            case "--remote":
                 config.remote = true;
                 break;
-            case '--dry-run':
+            case "--dry-run":
                 config.dryRun = true;
                 break;
-            case '--json':
+            case "--json":
                 config.json = true;
                 break;
-            case '--force':
+            case "--force":
                 config.force = true;
                 break;
             default:
@@ -132,14 +132,14 @@ async function main() {
         // Check if we're in a git repository
         const repoInfo = discoverRepo();
         if (!repoInfo.isRepo) {
-            console.error('Error: Not a git repository');
+            console.error("Error: Not a git repository");
             process.exit(2);
         }
         if (!config.json) {
             console.log(`Current branch: ${repoInfo.currentBranch}`);
             console.log(`Base branch: ${config.base}`);
             if (config.dryRun && config.delete) {
-                console.log('DRY RUN: No branches will be deleted');
+                console.log("DRY RUN: No branches will be deleted");
             }
             console.log();
         }
@@ -154,19 +154,19 @@ async function main() {
             const branchesToDelete = [
                 ...result.merged,
                 ...result.gone,
-                ...result.stale
+                ...result.stale,
             ];
             if (branchesToDelete.length > 0) {
                 await confirmAndDelete(branchesToDelete, config);
             }
             else {
-                console.log('No branches selected for deletion.');
+                console.log("No branches selected for deletion.");
             }
         }
     }
     catch (error) {
         console.error(`Error: ${error}`);
-        console.error('Use --help for usage information.');
+        console.error("Use --help for usage information.");
         process.exit(1);
     }
 }
